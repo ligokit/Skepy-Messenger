@@ -3,17 +3,19 @@ import { ChatWindow } from '@/components/chat/chat-window';
 import { CallInterface } from '@/components/chat/call-interface';
 import { useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
+import AuthPage from './auth';
 
 export default function Home() {
-  const { activeChatId } = useStore();
+  const { activeChatId, currentUser } = useStore();
+
+  if (!currentUser) {
+    return <AuthPage />;
+  }
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-background">
-      {/* Mobile: Show sidebar if no chat active, show chat window if chat active */}
-      {/* Desktop: Always show both */}
-      
       <div className={cn(
-        "w-full md:w-80 lg:w-96 shrink-0 h-full transition-transform duration-300 absolute md:relative z-10 md:z-auto",
+        "w-full md:w-80 lg:w-[400px] shrink-0 h-full transition-transform duration-300 absolute md:relative z-10 md:z-auto",
         activeChatId ? "-translate-x-full md:translate-x-0" : "translate-x-0"
       )}>
         <Sidebar className="w-full h-full" />

@@ -9,7 +9,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Skepy / Telegram-inspired Palette */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   
@@ -46,72 +45,52 @@
 }
 
 :root {
-  /* Clean Light Theme */
-  --background: 210 20% 98%; /* Slightly off-white background */
+  --background: 210 20% 98%;
   --foreground: 222 47% 11%;
-
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
-
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-
-  /* Skepy Blue - Vibrant and Friendly */
-  --primary: 206 85% 57%; /* #3390EC approx */
+  --primary: 206 85% 57%;
   --primary-foreground: 210 40% 98%;
-
   --secondary: 210 40% 96.1%;
   --secondary-foreground: 222 47% 11.2%;
-
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
-
   --accent: 210 40% 96.1%;
   --accent-foreground: 222 47% 11.2%;
-
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
   --ring: 206 85% 57%;
-
-  --chat-bubble-me: 206 90% 92%; /* Light blue for my messages */
-  --chat-bubble-peer: 0 0% 100%; /* White for peer messages */
+  --chat-bubble-me: 206 90% 92%;
+  --chat-bubble-peer: 0 0% 100%;
 }
 
 .dark {
-  /* Modern Dark Theme */
-  --background: 222 47% 11%;
+  /* TG Dark Mode specific colors */
+  --background: 220 20% 10%;
   --foreground: 210 40% 98%;
-
-  --card: 222 47% 11%;
+  --card: 220 20% 12%;
   --card-foreground: 210 40% 98%;
-
-  --popover: 222 47% 11%;
+  --popover: 220 20% 12%;
   --popover-foreground: 210 40% 98%;
-
   --primary: 206 85% 57%;
   --primary-foreground: 210 40% 98%;
-
-  --secondary: 217.2 32.6% 17.5%;
+  --secondary: 217 32% 17%;
   --secondary-foreground: 210 40% 98%;
-
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-
-  --accent: 217.2 32.6% 17.5%;
+  --muted: 217 32% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 32% 17%;
   --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 62% 30%;
   --destructive-foreground: 210 40% 98%;
-
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
+  --border: 217 32% 17%;
+  --input: 217 32% 17%;
   --ring: 206 85% 57%;
-
-  --chat-bubble-me: 206 60% 35%; 
-  --chat-bubble-peer: 217.2 32.6% 17.5%;
+  --chat-bubble-me: 210 60% 30%;
+  --chat-bubble-peer: 217 32% 17%;
 }
 
 @layer base {
@@ -119,13 +98,11 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground overflow-hidden;
-    /* Prevent rubber banding on iOS */
+    @apply font-sans antialiased bg-background text-foreground overflow-hidden transition-colors duration-300;
     overscroll-behavior-y: none;
   }
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -141,7 +118,6 @@
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* Animations */
 .message-enter {
   animation: message-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }

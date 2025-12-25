@@ -1,45 +1,106 @@
 import { format } from 'date-fns';
 import { useStore } from '@/lib/store';
-import { Search, PenSquare, Menu } from 'lucide-react';
+import { Search, PenSquare, Menu, Settings, Users, User, Phone, Bookmark, Moon, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import { SettingsDialog } from '@/components/profile/settings-dialog';
 
 export function Sidebar({ className }: { className?: string }) {
-  const { chats, users, currentUser, activeChatId, setActiveChat } = useStore();
+  const { chats, users, currentUser, activeChatId, setActiveChat, isDarkMode, toggleDarkMode, logout } = useStore();
+  const [showDrawer, setShowDrawer] = useState(false);
+
+  if (!currentUser) return null;
+
+  const menuItems = [
+    { icon: User, label: 'My Profile', onClick: () => {} },
+    { icon: Bookmark, label: 'Saved Messages', onClick: () => {} },
+    { icon: Users, label: 'Contacts', onClick: () => {} },
+    { icon: Phone, label: 'Calls', onClick: () => {} },
+    { icon: Settings, label: 'Settings', onClick: () => {} },
+  ];
 
   return (
-    <div className={cn("flex flex-col h-full bg-card border-r border-border", className)}>
-      {/* Header */}
-      <div className="p-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
-          <SettingsDialog>
-            <div className="relative group cursor-pointer">
-              <img 
-                src={currentUser.avatar} 
-                alt="Profile" 
-                className="w-10 h-10 rounded-full object-cover transition-opacity hover:opacity-90"
-                data-testid="img-user-avatar"
-              />
-              <div className="absolute inset-0 rounded-full bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-          </SettingsDialog>
-          <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">
-            Skepy
-          </h1>
+    <div className={cn("flex flex-col h-full bg-card border-r border-border relative", className)}>
+      {/* Drawer Overlay */}
+      <AnimatePresence>
+        {showDrawer && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowDrawer(false)}
+            className="absolute inset-0 z-40 bg-black/40 backdrop-blur-sm"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Side Drawer (Telegram Style) */}
+      <motion.div 
+        initial={{ x: '-100%' }}
+        animate={{ x: showDrawer ? 0 : '-100%' }}
+        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+        className="absolute top-0 left-0 bottom-0 w-[280px] bg-card z-50 border-r shadow-2xl flex flex-col"
+      >
+        <div className="p-4 bg-primary/5 border-b border-primary/10">
+          <img src={currentUser.avatar} className="w-16 h-16 rounded-full border-2 border-primary/20 mb-3 object-cover" />
+          <h3 className="font-bold text-lg leading-tight">{currentUser.name}</h3>
+          <p className="text-sm text-muted-foreground">{currentUser.username}</p>
         </div>
         
-        <div className="flex gap-2">
-           {/* Placeholder for menu if needed later */}
-           <button className="p-2 hover:bg-muted rounded-full transition-colors" data-testid="btn-new-chat">
-            <PenSquare className="w-5 h-5 text-muted-foreground" />
+        <div className="flex-1 py-2 overflow-y-auto">
+          {menuItems.map((item, idx) => (
+            <button 
+              key={idx}
+              onClick={item.onClick}
+              className="w-full flex items-center gap-4 px-4 py-3 hover:bg-muted/80 transition-colors text-foreground"
+            >
+              <item.icon className="w-5 h-5 text-muted-foreground" />
+              <span className="font-medium">{item.label}</span>
+            </button>
+          ))}
+          
+          <div className="h-px bg-border my-2" />
+          
+          <div className="flex items-center justify-between px-4 py-3 hover:bg-muted/80 transition-colors">
+            <div className="flex items-center gap-4">
+              <Moon className="w-5 h-5 text-muted-foreground" />
+              <span className="font-medium">Dark Mode</span>
+            </div>
+            <button 
+              onClick={toggleDarkMode}
+              className={cn(
+                "w-10 h-5 rounded-full relative transition-colors",
+                isDarkMode ? "bg-primary" : "bg-muted"
+              )}
+            >
+              <div className={cn(
+                "absolute top-1 w-3 h-3 rounded-full bg-white transition-all",
+                isDarkMode ? "left-6" : "left-1"
+              )} />
+            </button>
+          </div>
+
+          <button 
+            onClick={logout}
+            className="w-full flex items-center gap-4 px-4 py-3 hover:bg-red-500/10 text-red-500 transition-colors mt-auto"
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="font-medium">Logout</span>
           </button>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Search */}
-      <div className="px-4 pb-2 shrink-0">
-        <div className="relative group">
+      {/* Header */}
+      <div className="p-4 flex items-center gap-4 shrink-0">
+        <button 
+          onClick={() => setShowDrawer(true)}
+          className="p-2 hover:bg-muted rounded-full transition-colors text-muted-foreground"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+        
+        <div className="relative flex-1 group">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
           <input 
             type="text" 
@@ -77,7 +138,7 @@ export function Sidebar({ className }: { className?: string }) {
                 <img 
                   src={otherParticipant.avatar} 
                   alt={otherParticipant.name}
-                  className="w-12 h-12 rounded-full object-cover bg-muted"
+                  className="w-12 h-12 rounded-full object-cover bg-muted shadow-sm"
                 />
                 {otherParticipant.status === 'online' && (
                   <div className={cn(

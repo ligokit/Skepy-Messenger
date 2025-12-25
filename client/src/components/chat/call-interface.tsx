@@ -9,10 +9,10 @@ export function CallInterface() {
   const [isVideoOff, setIsVideoOff] = useState(false);
 
   const activeChat = chats.find(c => c.id === activeChatId);
-  const peerId = activeChat?.participants.find(p => p !== currentUser.id);
+  const peerId = activeChat?.participants.find(p => p !== currentUser?.id);
   const peer = users.find(u => u.id === peerId);
 
-  if (!peer) return null;
+  if (!peer || !currentUser) return null;
 
   return (
     <AnimatePresence>

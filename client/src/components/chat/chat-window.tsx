@@ -28,7 +28,7 @@ export function ChatWindow({ className }: { className?: string }) {
   const activeMessages = activeChatId ? messages[activeChatId] || [] : [];
   
   const chat = useStore(state => state.chats.find(c => c.id === activeChatId));
-  const otherParticipantId = chat?.participants.find(p => p !== currentUser.id);
+  const otherParticipantId = chat?.participants.find(p => p !== currentUser?.id);
   const otherParticipant = users.find(u => u.id === otherParticipantId);
 
   const scrollToBottom = () => {
@@ -52,6 +52,8 @@ export function ChatWindow({ className }: { className?: string }) {
       handleSend();
     }
   };
+
+  if (!currentUser) return null;
 
   if (!activeChatId || !otherParticipant) {
     return (

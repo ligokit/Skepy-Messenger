@@ -3,8 +3,6 @@ import { useStore } from '@/lib/store';
 import { 
   Dialog, 
   DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
   DialogTrigger 
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -15,10 +13,12 @@ import { Camera, User, Phone, AtSign, Globe } from 'lucide-react';
 
 export function SettingsDialog({ children }: { children: React.ReactNode }) {
   const { currentUser, updateUserProfile } = useStore();
-  const [name, setName] = useState(currentUser.name);
-  const [bio, setBio] = useState(currentUser.bio || '');
-  const [username, setUsername] = useState(currentUser.username || '');
+  const [name, setName] = useState(currentUser?.name || '');
+  const [bio, setBio] = useState(currentUser?.bio || '');
+  const [username, setUsername] = useState(currentUser?.username || '');
   const [isOpen, setIsOpen] = useState(false);
+
+  if (!currentUser) return null;
 
   const handleSave = () => {
     updateUserProfile({ name, bio, username });
