@@ -10,6 +10,7 @@ interface AppState {
   isCallActive: boolean;
   callType: 'audio' | 'video' | null;
   isDarkMode: boolean;
+  language: 'ru' | 'en';
   
   // Auth Mock
   login: (username: string) => void;
@@ -22,6 +23,7 @@ interface AppState {
   updateUserProfile: (updates: Partial<User>) => void;
   updateUserContact: (userId: string, updates: Partial<User>) => void;
   toggleDarkMode: () => void;
+  setLanguage: (lang: 'ru' | 'en') => void;
 }
 
 export const useStore = create<AppState>((set, get) => ({
@@ -33,9 +35,9 @@ export const useStore = create<AppState>((set, get) => ({
   isCallActive: false,
   callType: null,
   isDarkMode: true,
+  language: 'ru', // Default to Russian as requested
 
   login: (username) => {
-    // If user exists, use them, otherwise create a new one for this session
     let user = get().users.find(u => u.username === username || u.name.toLowerCase().includes(username.toLowerCase()));
     
     if (!user) {
@@ -108,5 +110,7 @@ export const useStore = create<AppState>((set, get) => ({
     } else {
       document.documentElement.classList.remove('dark');
     }
-  }
+  },
+
+  setLanguage: (lang) => set({ language: lang })
 }));

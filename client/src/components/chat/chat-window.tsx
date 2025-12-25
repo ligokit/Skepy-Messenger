@@ -18,7 +18,8 @@ export function ChatWindow({ className }: { className?: string }) {
     currentUser, 
     setActiveChat, 
     sendMessage,
-    startCall 
+    startCall,
+    language
   } = useStore();
   
   const [inputText, setInputText] = useState('');
@@ -63,7 +64,7 @@ export function ChatWindow({ className }: { className?: string }) {
         <div className="bg-primary/10 p-6 rounded-full mb-4">
           <Send className="w-12 h-12 text-primary" />
         </div>
-        <p className="text-lg font-medium">Select a chat to start messaging</p>
+        <p className="text-lg font-medium">{language === 'ru' ? 'Выберите чат, чтобы начать общение' : 'Select a chat to start messaging'}</p>
       </div>
     );
   }
@@ -77,11 +78,11 @@ export function ChatWindow({ className }: { className?: string }) {
       />
       
       {/* Header */}
-      <div className="h-20 border-b px-6 flex items-center justify-between bg-card/80 backdrop-blur-md sticky top-0 z-10 shadow-sm">
-        <div className="flex items-center gap-4">
+      <div className="h-20 border-b px-6 flex items-center justify-between bg-card/80 backdrop-blur-md sticky top-0 z-10">
+        <div className="flex items-center gap-6">
           <button 
             onClick={() => setActiveChat(null)}
-            className="md:hidden p-2 hover:bg-muted rounded-full -ml-2"
+            className="md:hidden p-2 hover:bg-muted rounded-full -ml-2 transition-colors"
           >
             <ArrowLeft className="w-6 h-6" />
           </button>
@@ -90,37 +91,37 @@ export function ChatWindow({ className }: { className?: string }) {
             <img 
               src={otherParticipant.avatar} 
               alt={otherParticipant.name}
-              className="w-12 h-12 rounded-full object-cover transition-transform group-hover:scale-105 active:scale-95"
+              className="w-14 h-14 rounded-full object-cover shadow-sm transition-transform group-hover:scale-105"
             />
             {otherParticipant.status === 'online' && (
-              <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-card rounded-full" />
+              <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card rounded-full" />
             )}
           </div>
           
           <div className="cursor-pointer py-1" onClick={() => setShowContactInfo(true)}>
-            <h2 className="font-bold text-base md:text-lg leading-tight hover:text-primary transition-colors">
+            <h2 className="font-bold text-lg md:text-xl leading-tight hover:text-primary transition-colors">
               {otherParticipant.name}
             </h2>
-            <span className="text-xs text-muted-foreground font-medium">
-              {otherParticipant.status === 'online' ? 'Online' : 'был(а) недавно'}
+            <span className="text-sm text-muted-foreground font-medium">
+              {otherParticipant.status === 'online' ? (language === 'ru' ? 'В сети' : 'Online') : (language === 'ru' ? 'был(а) недавно' : 'last seen recently')}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <button 
             onClick={() => startCall('audio')}
-            className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
+            className="p-3 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
           >
             <Phone className="w-6 h-6" />
           </button>
           <button 
             onClick={() => startCall('video')}
-            className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
+            className="p-3 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
           >
             <Video className="w-6 h-6" />
           </button>
-          <button className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90">
+          <button className="p-3 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90">
             <MoreVertical className="w-6 h-6" />
           </button>
         </div>
@@ -219,7 +220,7 @@ export function ChatWindow({ className }: { className?: string }) {
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={handleKeyPress}
-            placeholder="Message..."
+            placeholder={language === 'ru' ? 'Сообщение...' : 'Message...'}
             className="flex-1 bg-transparent border-none outline-none resize-none py-2.5 max-h-32 text-sm md:text-base"
             rows={1}
             style={{ minHeight: '44px' }}
