@@ -20,21 +20,37 @@ interface AppState {
   startCall: (type: 'audio' | 'video') => void;
   endCall: () => void;
   updateUserProfile: (updates: Partial<User>) => void;
+  updateUserContact: (userId: string, updates: Partial<User>) => void;
   toggleDarkMode: () => void;
 }
 
 export const useStore = create<AppState>((set, get) => ({
-  currentUser: null, // Start logged out for mockup auth
+  currentUser: null,
   users: initialUsers,
   chats: initialChats,
   messages: initialMessages,
   activeChatId: null,
   isCallActive: false,
   callType: null,
-  isDarkMode: true, // Default to dark mode as per Telegram screenshot
+  isDarkMode: true,
 
   login: (username) => {
-    const user = initialUsers.find(u => u.username === username || u.name.toLowerCase().includes(username.toLowerCase())) || initialUsers[0];
+    // If user exists, use them, otherwise create a new one for this session
+    let user = get().users.find(u => u.username === username || u.name.toLowerCase().includes(username.toLowerCase()));
+    
+    if (!user) {
+      user = {
+        id: `u-custom-${Date.now()}`,
+        name: username,
+        username: `@${username.toLowerCase().replace(/\s+/g, '')}`,
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=random`,
+        status: 'online',
+        phone: '+1 000 000 0000',
+        bio: 'New Skepy user'
+      };
+      set(state => ({ users: [...state.users, user!] }));
+    }
+    
     set({ currentUser: user });
   },
   
@@ -76,7 +92,12 @@ export const useStore = create<AppState>((set, get) => ({
   endCall: () => set({ isCallActive: false, callType: null }),
   
   updateUserProfile: (updates) => set((state) => ({
-    currentUser: state.currentUser ? { ...state.currentUser, ...updates } : null
+    currentUser: state.currentUser ? { ...state.currentUser, ...updates } : null,
+    users: state.users.map(u => u.id === state.currentUser?.id ? { ...u, ...updates } : u)
+  })),
+
+  updateUserContact: (userId, updates) => set((state) => ({
+    users: state.users.map(u => u.id === userId ? { ...u, ...updates } : u)
   })),
 
   toggleDarkMode: () => {

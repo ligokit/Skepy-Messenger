@@ -9,19 +9,22 @@ import { SettingsDialog } from '@/components/profile/settings-dialog';
 export function Sidebar({ className }: { className?: string }) {
   const { chats, users, currentUser, activeChatId, setActiveChat, isDarkMode, toggleDarkMode, logout } = useStore();
   const [showDrawer, setShowDrawer] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   if (!currentUser) return null;
 
   const menuItems = [
-    { icon: User, label: 'My Profile', onClick: () => {} },
+    { icon: User, label: 'My Profile', onClick: () => { setShowSettings(true); setShowDrawer(false); } },
     { icon: Bookmark, label: 'Saved Messages', onClick: () => {} },
     { icon: Users, label: 'Contacts', onClick: () => {} },
     { icon: Phone, label: 'Calls', onClick: () => {} },
-    { icon: Settings, label: 'Settings', onClick: () => {} },
+    { icon: Settings, label: 'Settings', onClick: () => { setShowSettings(true); setShowDrawer(false); } },
   ];
 
   return (
     <div className={cn("flex flex-col h-full bg-card border-r border-border relative", className)}>
+      <SettingsDialog open={showSettings} onOpenChange={setShowSettings} />
+      
       {/* Drawer Overlay */}
       <AnimatePresence>
         {showDrawer && (

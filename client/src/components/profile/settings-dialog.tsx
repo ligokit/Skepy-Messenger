@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useStore } from '@/lib/store';
 import { 
   Dialog, 
   DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
   DialogTrigger 
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -11,12 +13,23 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Camera, User, Phone, AtSign, Globe } from 'lucide-react';
 
-export function SettingsDialog({ children }: { children: React.ReactNode }) {
+export function SettingsDialog({ children, open, onOpenChange }: { children?: React.ReactNode, open?: boolean, onOpenChange?: (open: boolean) => void }) {
   const { currentUser, updateUserProfile } = useStore();
   const [name, setName] = useState(currentUser?.name || '');
   const [bio, setBio] = useState(currentUser?.bio || '');
   const [username, setUsername] = useState(currentUser?.username || '');
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+
+  const isOpen = open !== undefined ? open : internalOpen;
+  const setIsOpen = onOpenChange !== undefined ? onOpenChange : setInternalOpen;
+
+  useEffect(() => {
+    if (currentUser) {
+      setName(currentUser.name);
+      setBio(currentUser.bio || '');
+      setUsername(currentUser.username || '');
+    }
+  }, [currentUser, isOpen]);
 
   if (!currentUser) return null;
 
@@ -27,9 +40,11 @@ export function SettingsDialog({ children }: { children: React.ReactNode }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        {children}
-      </DialogTrigger>
+      {children && (
+        <DialogTrigger asChild>
+          {children}
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-[425px] p-0 overflow-hidden bg-background border-none shadow-2xl">
         <div className="relative h-32 bg-primary/10">
           <div className="absolute -bottom-10 left-6">

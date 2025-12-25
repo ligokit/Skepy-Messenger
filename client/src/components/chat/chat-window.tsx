@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import EmojiPicker from 'emoji-picker-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ContactInfoDialog } from './contact-info-dialog';
 
 export function ChatWindow({ className }: { className?: string }) {
   const { 
@@ -22,6 +23,7 @@ export function ChatWindow({ className }: { className?: string }) {
   
   const [inputText, setInputText] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showContactInfo, setShowContactInfo] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -68,6 +70,12 @@ export function ChatWindow({ className }: { className?: string }) {
 
   return (
     <div className={cn("flex flex-col h-full bg-background relative", className)}>
+      <ContactInfoDialog 
+        user={otherParticipant} 
+        open={showContactInfo} 
+        onOpenChange={setShowContactInfo} 
+      />
+      
       {/* Header */}
       <div className="h-16 border-b px-4 flex items-center justify-between bg-card/80 backdrop-blur-md sticky top-0 z-10">
         <div className="flex items-center gap-3">
@@ -78,19 +86,19 @@ export function ChatWindow({ className }: { className?: string }) {
             <ArrowLeft className="w-5 h-5" />
           </button>
           
-          <div className="relative">
+          <div className="relative cursor-pointer group" onClick={() => setShowContactInfo(true)}>
             <img 
               src={otherParticipant.avatar} 
               alt={otherParticipant.name}
-              className="w-10 h-10 rounded-full object-cover"
+              className="w-10 h-10 rounded-full object-cover transition-opacity group-hover:opacity-90"
             />
             {otherParticipant.status === 'online' && (
               <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-background rounded-full" />
             )}
           </div>
           
-          <div>
-            <h2 className="font-semibold text-sm md:text-base leading-none">
+          <div className="cursor-pointer" onClick={() => setShowContactInfo(true)}>
+            <h2 className="font-semibold text-sm md:text-base leading-none hover:text-primary transition-colors">
               {otherParticipant.name}
             </h2>
             <span className="text-xs text-muted-foreground">
@@ -140,7 +148,8 @@ export function ChatWindow({ className }: { className?: string }) {
                   {showAvatar && (
                     <img 
                       src={otherParticipant.avatar} 
-                      className="w-8 h-8 rounded-full mb-1" 
+                      className="w-8 h-8 rounded-full mb-1 cursor-pointer" 
+                      onClick={() => setShowContactInfo(true)}
                     />
                   )}
                 </div>
