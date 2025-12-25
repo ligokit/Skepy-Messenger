@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { 
   Camera, User, Phone, AtSign, Globe, 
   Bell, Lock, Settings as SettingsIcon, 
-  Folder, Laptop, Volume2, X, ChevronRight,
+  Folder, Laptop, X, ChevronRight,
   Languages, LogOut
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -25,7 +25,7 @@ const translations = {
     privacy: 'Конфиденциальность',
     chats: 'Настройки чатов',
     folders: 'Папки с чатами',
-    media: 'Звук и камера',
+    media: 'Устройства',
     language: 'Язык',
     editProfile: 'Изменить профиль',
     name: 'Имя',
@@ -99,7 +99,7 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={(val) => { onOpenChange(val); if(!val) setView('main'); }}>
-      <DialogContent className="sm:max-w-[420px] p-0 overflow-hidden bg-background border-none shadow-2xl flex flex-col h-[85vh] max-h-[700px] outline-none">
+      <DialogContent className="sm:max-w-[420px] w-[95vw] p-0 overflow-hidden bg-background border-none shadow-2xl flex flex-col h-[85vh] sm:h-[700px] outline-none rounded-2xl">
         <AnimatePresence mode="wait">
           {view === 'main' ? (
             <motion.div 
@@ -109,9 +109,12 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
               exit={{ opacity: 0, x: 20 }}
               className="flex flex-col h-full"
             >
-              <div className="flex items-center justify-between p-4 shrink-0">
+              <div className="flex items-center justify-between p-4 shrink-0 relative">
                 <h2 className="text-xl font-bold">{t.settings}</h2>
-                <button onClick={() => onOpenChange(false)} className="p-2 hover:bg-muted rounded-full text-muted-foreground transition-colors">
+                <button 
+                  onClick={() => onOpenChange(false)} 
+                  className="p-2 hover:bg-muted rounded-full text-muted-foreground transition-colors active:scale-95"
+                >
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -124,10 +127,10 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
                       <Camera className="w-5 h-5 text-white" />
                     </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold leading-tight">{currentUser.name}</h3>
-                    <p className="text-sm text-muted-foreground">{currentUser.phone}</p>
-                    <p className="text-sm text-primary">{currentUser.username}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold leading-tight truncate">{currentUser.name}</h3>
+                    <p className="text-sm text-muted-foreground truncate">{currentUser.phone}</p>
+                    <p className="text-sm text-primary truncate">{currentUser.username}</p>
                   </div>
                 </div>
 
@@ -136,7 +139,7 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
                     <button 
                       key={item.id}
                       onClick={item.onClick}
-                      className="w-full flex items-center gap-4 px-4 py-3 hover:bg-muted/80 transition-colors group"
+                      className="w-full flex items-center gap-4 px-4 py-3 hover:bg-muted/80 transition-colors group active:bg-muted"
                     >
                       <item.icon className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
                       <span className="flex-1 text-left text-sm font-medium">{item.label}</span>
@@ -147,7 +150,7 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
                   
                   <button 
                     onClick={logout}
-                    className="w-full flex items-center gap-4 px-4 py-3 hover:bg-red-500/10 text-red-500 transition-colors mt-2"
+                    className="w-full flex items-center gap-4 px-4 py-3 hover:bg-red-500/10 text-red-500 transition-colors mt-2 active:bg-red-500/20"
                   >
                     <LogOut className="w-5 h-5" />
                     <span className="text-sm font-medium">{t.logout}</span>
@@ -163,24 +166,24 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
               exit={{ opacity: 0, x: -20 }}
               className="flex flex-col h-full"
             >
-              <div className="flex items-center justify-between p-4 border-b shrink-0">
-                <div className="flex items-center gap-4">
-                  <button onClick={() => setView('main')} className="p-2 hover:bg-muted rounded-full transition-colors">
+              <div className="flex items-center justify-between p-4 border-b shrink-0 bg-background z-10">
+                <div className="flex items-center gap-4 min-w-0">
+                  <button onClick={() => setView('main')} className="p-2 hover:bg-muted rounded-full transition-colors shrink-0">
                     <ChevronRight className="w-5 h-5 rotate-180" />
                   </button>
-                  <h2 className="text-lg font-bold">{t.editProfile}</h2>
+                  <h2 className="text-lg font-bold truncate">{t.editProfile}</h2>
                 </div>
-                <Button onClick={handleSave} className="bg-primary text-white rounded-full px-6 h-9 font-bold hover:bg-primary/90 transition-all active:scale-95">
+                <Button onClick={handleSave} className="bg-primary text-white rounded-full px-6 h-9 font-bold hover:bg-primary/90 transition-all active:scale-95 shrink-0">
                   {t.save}
                 </Button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-8">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 sm:space-y-8">
                 <div className="flex flex-col items-center">
                   <div className="relative group cursor-pointer">
-                    <img src={currentUser.avatar} className="w-24 h-24 rounded-full border-4 border-background object-cover shadow-xl" />
+                    <img src={currentUser.avatar} className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-background object-cover shadow-xl" />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Camera className="w-8 h-8 text-white" />
+                      <Camera className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                     </div>
                   </div>
                 </div>
@@ -188,23 +191,23 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean, onOpenCh
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <Label className="text-primary text-xs font-bold px-1">{t.name}</Label>
-                    <Input value={name} onChange={(e) => setName(e.target.value)} className="bg-muted/30 border-none rounded-xl h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
+                    <Input value={name} onChange={(e) => setName(e.target.value)} className="bg-muted/30 border-none rounded-xl h-11 sm:h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-primary text-xs font-bold px-1">{t.username}</Label>
-                    <Input value={username} onChange={(e) => setUsername(e.target.value)} className="bg-muted/30 border-none rounded-xl h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
+                    <Input value={username} onChange={(e) => setUsername(e.target.value)} className="bg-muted/30 border-none rounded-xl h-11 sm:h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-primary text-xs font-bold px-1">{t.bio}</Label>
                     <Textarea value={bio} onChange={(e) => setBio(e.target.value)} className="bg-muted/30 border-none rounded-xl px-4 py-3 focus-visible:ring-1 focus-visible:ring-primary/50 resize-none min-h-[100px]" />
-                    <p className="text-[10px] text-muted-foreground px-1">{t.bioHint}</p>
+                    <p className="text-[10px] text-muted-foreground px-1 leading-tight">{t.bioHint}</p>
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-primary text-xs font-bold px-1">{t.phone}</Label>
-                    <Input value={phone} onChange={(e) => setPhone(e.target.value)} className="bg-muted/30 border-none rounded-xl h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
+                    <Input value={phone} onChange={(e) => setPhone(e.target.value)} className="bg-muted/30 border-none rounded-xl h-11 sm:h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50" />
                     <p className="text-[10px] text-muted-foreground px-1">{t.phoneHint}</p>
                   </div>
                 </div>
