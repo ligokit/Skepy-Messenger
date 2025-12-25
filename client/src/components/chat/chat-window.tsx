@@ -77,57 +77,57 @@ export function ChatWindow({ className }: { className?: string }) {
       />
       
       {/* Header */}
-      <div className="h-16 border-b px-4 flex items-center justify-between bg-card/80 backdrop-blur-md sticky top-0 z-10">
-        <div className="flex items-center gap-3">
+      <div className="h-20 border-b px-6 flex items-center justify-between bg-card/80 backdrop-blur-md sticky top-0 z-10 shadow-sm">
+        <div className="flex items-center gap-4">
           <button 
             onClick={() => setActiveChat(null)}
             className="md:hidden p-2 hover:bg-muted rounded-full -ml-2"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-6 h-6" />
           </button>
           
           <div className="relative cursor-pointer group" onClick={() => setShowContactInfo(true)}>
             <img 
               src={otherParticipant.avatar} 
               alt={otherParticipant.name}
-              className="w-10 h-10 rounded-full object-cover transition-opacity group-hover:opacity-90"
+              className="w-12 h-12 rounded-full object-cover transition-transform group-hover:scale-105 active:scale-95"
             />
             {otherParticipant.status === 'online' && (
-              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-background rounded-full" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-card rounded-full" />
             )}
           </div>
           
-          <div className="cursor-pointer" onClick={() => setShowContactInfo(true)}>
-            <h2 className="font-semibold text-sm md:text-base leading-none hover:text-primary transition-colors">
+          <div className="cursor-pointer py-1" onClick={() => setShowContactInfo(true)}>
+            <h2 className="font-bold text-base md:text-lg leading-tight hover:text-primary transition-colors">
               {otherParticipant.name}
             </h2>
-            <span className="text-xs text-muted-foreground">
-              {otherParticipant.status === 'online' ? 'Online' : 'Last seen recently'}
+            <span className="text-xs text-muted-foreground font-medium">
+              {otherParticipant.status === 'online' ? 'Online' : 'был(а) недавно'}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 md:gap-2">
+        <div className="flex items-center gap-2 md:gap-4">
           <button 
             onClick={() => startCall('audio')}
-            className="p-2 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-colors"
+            className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
           >
-            <Phone className="w-5 h-5" />
+            <Phone className="w-6 h-6" />
           </button>
           <button 
             onClick={() => startCall('video')}
-            className="p-2 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-colors"
+            className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90"
           >
-            <Video className="w-5 h-5" />
+            <Video className="w-6 h-6" />
           </button>
-          <button className="p-2 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-colors">
-            <MoreVertical className="w-5 h-5" />
+          <button className="p-2.5 hover:bg-muted rounded-full text-muted-foreground hover:text-primary transition-all active:scale-90">
+            <MoreVertical className="w-6 h-6" />
           </button>
         </div>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-muted/5">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-muted/5 custom-scrollbar">
         {activeMessages.map((msg, idx) => {
           const isMe = msg.senderId === currentUser.id;
           const showAvatar = !isMe && (idx === activeMessages.length - 1 || activeMessages[idx + 1]?.senderId !== msg.senderId);
@@ -148,7 +148,7 @@ export function ChatWindow({ className }: { className?: string }) {
                   {showAvatar && (
                     <img 
                       src={otherParticipant.avatar} 
-                      className="w-8 h-8 rounded-full mb-1 cursor-pointer" 
+                      className="w-8 h-8 rounded-full mb-1 cursor-pointer hover:opacity-80 transition-opacity" 
                       onClick={() => setShowContactInfo(true)}
                     />
                   )}

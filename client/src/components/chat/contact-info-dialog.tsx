@@ -57,7 +57,7 @@ export function ContactInfoDialog({
                 <div className="relative z-10 text-center">
                   <img src={user.avatar} className="w-24 h-24 rounded-full border-4 border-background mx-auto mb-2 object-cover" />
                   <h2 className="text-xl font-bold text-white drop-shadow-md">{user.name}</h2>
-                  <p className="text-white/80 text-sm drop-shadow-sm">{user.status === 'online' ? 'online' : 'last seen recently'}</p>
+                  <p className="text-white/80 text-sm drop-shadow-sm">{user.status === 'online' ? 'online' : 'был(а) недавно'}</p>
                 </div>
                 <button 
                   onClick={() => onOpenChange(false)}
@@ -148,24 +148,24 @@ export function ContactInfoDialog({
                 <p className="text-xs text-muted-foreground">Changes are only visible to you</p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-8">
                 <div className="space-y-2">
-                  <Label>Name</Label>
-                  <Input value={name} onChange={(e) => setName(e.target.value)} className="bg-muted/50" />
+                  <Label className="text-primary text-xs font-bold px-1">Name</Label>
+                  <Input value={name} onChange={(e) => setName(e.target.value)} className="bg-muted/30 border-none rounded-xl h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50 transition-all" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Last Name (Optional)</Label>
-                  <Input placeholder="Last Name" className="bg-muted/50" />
+                  <Label className="text-primary text-xs font-bold px-1">Last Name (Optional)</Label>
+                  <Input placeholder="Last Name" className="bg-muted/30 border-none rounded-xl h-12 px-4 focus-visible:ring-1 focus-visible:ring-primary/50 transition-all" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Note (Only visible to you)</Label>
-                  <Textarea placeholder="Add a note..." className="bg-muted/50 resize-none h-24" />
+                  <Label className="text-primary text-xs font-bold px-1">Note (Only visible to you)</Label>
+                  <Textarea placeholder="Add a note..." className="bg-muted/30 border-none rounded-xl px-4 py-3 focus-visible:ring-1 focus-visible:ring-primary/50 resize-none h-32 transition-all" />
                 </div>
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
                 <Button variant="ghost" onClick={() => setIsEditing(false)}>Cancel</Button>
-                <Button onClick={handleSave} className="bg-primary text-white px-8 rounded-full">Done</Button>
+                <Button onClick={handleSave} className="bg-primary text-white px-8 rounded-full h-10 font-bold hover:bg-primary/90 active:scale-95 transition-all">Done</Button>
               </div>
             </motion.div>
           )}
